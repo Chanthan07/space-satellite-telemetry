@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAT-TN-01 Virtual Ground Station</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>SAT-TN-01 Ground Station &amp; Satellite Telemetry</h1>
+      <p class="sub">Wokwi ESP32 CubeSat • Battery • Solar Array • Thermal Bus • MQTT</p>
+    </div>
+    <span id="healthBadge" class="badge ok">NOMINAL</span>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card"><div class="label">Battery Bus</div><div class="val" id="battVal">-- V</div><div class="sub" id="socVal">SOC --%</div></div>
+      <div class="card"><div class="label">Solar Array Output</div><div class="val" id="solarVal">-- W</div><div class="sub" id="orbitVal">Orbit --</div></div>
+      <div class="card"><div class="label">Internal Temp</div><div class="val" id="tempVal">-- °C</div><div class="sub" id="modeVal">Mode --</div></div>
+      <div class="card"><div class="label">S-Band Comm Link</div><div class="val" id="rssiVal">-- dBm</div><div class="sub" id="seqVal">PKT #--</div></div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>LEO Orbit &amp; Telemetry Simulation</h2>
+        <div class="btn-group">
+          <button class="btn" onclick="sim('sunlit')">Sunlit Pass</button>
+          <button class="btn secondary" onclick="sim('eclipse')">Orbital Eclipse</button>
+          <button class="btn warn" onclick="sim('thermal_fault')">Solar Over-Temp</button>
+          <button class="btn danger" onclick="sim('low_battery')">Low Voltage Safe Mode</button>
+        </div>
+      </div>
+      <canvas id="orbitCanvas" width="940" height="175"></canvas>
+    </section>
+
+    <section class="split">
+      <div class="card">
+        <h2>Fault &amp; Health Alerts</h2>
+        <div id="faultList" class="list"></div>
+      </div>
+      <div class="card">
+        <h2>Telemetry Packet Stream</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Satellite telemetry packets">
+          <table>
+            <thead><tr><th>Seq</th><th>Orbit</th><th>Batt</th><th>Solar</th><th>Temp</th><th>Frame Hex</th></tr></thead>
+            <tbody id="pktBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
